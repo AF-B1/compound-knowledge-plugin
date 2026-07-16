@@ -24,7 +24,7 @@ execution: code
 
 ### Summary
 
-Ship Compound Knowledge as a Cursor marketplace plugin: install via `/add-plugin`, invoke with Cursor-friendly slash names, and run a starter skill that shows the command menu plus recommended loop order. Keep the documented knowledge loop unchanged. Prefer Cursor UX over Claude slash-name parity. Read broader project context files when `CLAUDE.md` is absent. Defer Codex packaging and a smarter starter.
+Ship Compound Knowledge as a Cursor marketplace plugin: install via `/add-plugin`, invoke with Cursor-friendly slash names, and run a starter skill that shows the command menu plus recommended loop order. Keep knowledge-loop outcomes unchanged. Prefer Cursor UX over Claude slash-name parity. Read broader project context files when `CLAUDE.md` is absent. Defer Codex packaging and a smarter starter.
 
 ### Problem Frame
 
@@ -35,9 +35,9 @@ Compound Knowledge today is Claude Code–only: Claude marketplace packaging, Cl
 - **Cursor marketplace install is the v1 bar.** Success means `/add-plugin`-style install, not a manual local-only skill drop.
 - **Starter skill orients; it does not redesign the loop.** One command prints the skill menu and recommended order from the existing README loop.
 - **Cursor-friendly slash names win over Claude name compatibility.** Hyphen-style names (e.g. `kw-brainstorm`) are in scope even if Claude Code slash parity breaks.
-- **Claude Code marketplace install may remain.** Packaging for Claude is not actively removed; slash naming is allowed to diverge.
-- **Project context is multi-file.** When `CLAUDE.md` is missing, skills also use common Cursor/project instruction files such as `AGENTS.md`.
-- **Minimal packaging now; CE-shaped full reshape later if needed.** Do not take the full multi-platform restructure as a prerequisite for Cursor install.
+- **Claude Code marketplace install may remain.** Packaging for Claude is not actively removed; slash naming is allowed to diverge. Claude slash-name parity is not a success criterion.
+- **Project context is multi-file.** When `CLAUDE.md` is missing, skills also use common Cursor/project instruction files such as `AGENTS.md` for the same context roles (conventions, data sources, business context).
+- **Minimal packaging now; CE-shaped full reshape later if needed.** Do not take the full multi-platform restructure as a prerequisite for Cursor install. If planning proves minimal packaging cannot meet R1–R3, reopen Key Decisions rather than auto-expanding this ship into a full reshape.
 - **Smart starter is deferred.** Inspecting `plans/` / `docs/knowledge/` to recommend the next step is a follow-up, not v1.
 
 ### Actors
@@ -52,7 +52,7 @@ Compound Knowledge today is Claude Code–only: Claude marketplace packaging, Cl
 
 - R1. A Cursor user can install Compound Knowledge through Cursor's plugin marketplace flow equivalent to Compound Engineering's `/add-plugin compound-engineering` experience (plugin id/name to be finalized in planning).
 - R2. After install, the six loop skills are slash-invocable in Cursor under Cursor-friendly names (hyphen form such as `kw-brainstorm`, not colon form `kw:brainstorm`).
-- R3. Install and getting-started docs describe the Cursor path as a first-class install option, not Claude-only.
+- R3. Install and getting-started docs describe the Cursor path as a first-class install option, not Claude-only. Claude install docs that remain must note the divergent (hyphen) slash names.
 
 **Starter orientation**
 
@@ -62,13 +62,14 @@ Compound Knowledge today is Claude Code–only: Claude marketplace packaging, Cl
 
 **Harness and context compatibility**
 
-- R7. Interactive prompts in CK skills work in Cursor without requiring Claude Code's `AskUserQuestion` tool alone — skills use a multi-harness question pattern (Claude tool when present; chat fallback otherwise) so Cursor sessions are not blocked.
-- R8. Skills and agents that load project context try `CLAUDE.md` and, when absent, also use common Cursor/project instruction files such as `AGENTS.md` (and equivalent project instruction sources the planner identifies as already conventional).
+- R7. Interactive prompts in CK skills work in Cursor without requiring Claude Code's `AskUserQuestion` tool alone — skills use a multi-harness question pattern (Claude tool when present; chat fallback otherwise) so Cursor sessions are not blocked. The non-Claude fallback must present numbered options for the same load-bearing choices the skill would have asked via `AskUserQuestion`; R9's unchanged outcomes do not waive that questioning shape.
+- R8. Skills and agents that load project context try `CLAUDE.md` and, when absent, also use common Cursor/project instruction files such as `AGENTS.md` (and equivalent project instruction sources the planner identifies as already conventional). Fallbacks count only when used for the same context roles currently documented for `CLAUDE.md` (conventions, data sources, business context); if a fallback file exists but lacks those roles, skills must note missing project context rather than treating file presence as sufficient.
 - R9. The knowledge loop's product behavior stays as currently documented; this ship does not redesign brainstorm/plan/review/work/compound outcomes.
+- R10. Skills that today dispatch Claude-qualified Task agents (`compound-knowledge:review:*` / `compound-knowledge:research:*`) must use a Cursor-compatible dispatch pattern in v1, following Compound Engineering's generic-subagent + in-skill prompt-file approach. The five `agents/` personas are in-scope packaging/skill-prose work alongside R7–R8.
 
 **Claude coexistence**
 
-- R10. Claude Code marketplace install is not actively removed in this ship. Slash-name and prompt-pattern changes may break Claude slash parity; that trade-off is accepted.
+- R11. Claude Code marketplace packaging is not actively removed in this ship. Claude slash-name parity is not a success criterion. Claude install/getting-started docs that remain must warn about the divergent hyphen names.
 
 ### Key Flows
 
@@ -81,21 +82,25 @@ Compound Knowledge today is Claude Code–only: Claude marketplace packaging, Cl
 - F2. Running a loop skill without Claude-only coupling
   - **Trigger:** User runs a loop skill (e.g. brainstorm or plan) in Cursor on a project that may lack `CLAUDE.md`.
   - **Actors:** A1, A3.
-  - **Steps:** Skill loads available project context per R8; asks needed questions via multi-harness prompts (R7); produces the skill's existing documented outcome (R9).
+  - **Steps:** Skill loads available project context per R8; asks needed questions via multi-harness prompts (R7); uses Cursor-compatible agent dispatch when the skill needs review/research personas (R10); produces the skill's existing documented outcome (R9).
   - **Outcome:** Loop step completes in Cursor without Claude Code.
 
 ### Acceptance Examples
 
 - AE1. **Covers R1, R2, R4, R5.** Given CK is installed in Cursor via marketplace/`/add-plugin`, when the user runs the starter skill, then chat shows the available CK commands and the recommended order brainstorm → plan → confidence → review → work → compound, and the user can invoke those skills with Cursor-friendly slash names.
-- AE2. **Covers R7.** Given a Cursor session with no Claude `AskUserQuestion` tool, when a skill needs a user choice, then it still presents a usable question (chat numbered options or equivalent) and continues.
-- AE3. **Covers R8.** Given a project with `AGENTS.md` but no `CLAUDE.md`, when review/plan skills load project context, then they use `AGENTS.md` (or the planned equivalent) rather than proceeding as if no project context exists.
+- AE2. **Covers R7.** Given a Cursor session with no Claude `AskUserQuestion` tool, when a skill needs a load-bearing user choice, then it presents numbered options for that same choice (or equivalent optioned prompt) and continues.
+- AE3. **Covers R8.** Given a project with `AGENTS.md` but no `CLAUDE.md`, when review/plan skills load project context, then they use `AGENTS.md` (or the planned equivalent) for conventions / data sources / business context when that file supplies those roles; if it does not, they note missing project context rather than treating file presence alone as sufficient.
 - AE4. **Covers R6, R9.** Given a repo with existing plans or knowledge files, when the user runs the v1 starter skill, then it still shows the static menu/order and does not claim a computed "next step" from repo state; loop skill outcomes remain as currently documented.
+- AE5. **Covers R3.** Given docs are updated for this ship, when a new Cursor user opens install/getting-started docs, then they find a first-class marketplace/`/add-plugin` path that is not Claude-only.
+- AE6. **Covers Success Criteria / F2.** Given CK is installed in Cursor, when the user runs brainstorm or plan, then the skill produces its currently documented outcome without Claude Code.
+- AE7. **Covers R11.** Given Claude marketplace packaging remains, when a Claude Code user reads remaining Claude install docs, then those docs warn that slash names use the divergent hyphen form.
 
 ### Success Criteria
 
 - After `/add-plugin` (or Cursor marketplace equivalent), the starter skill alone is enough for a new Cursor user to see commands and recommended steps without reading the README first.
 - A full loop step (at least starter + one of brainstorm/plan) runs end-to-end in Cursor without Claude Code.
-- Claude Code marketplace install is not deleted as part of this ship.
+- Cursor install docs present the Cursor path as first-class (not Claude-only).
+- Claude Code marketplace packaging is not deleted as part of this ship; Claude slash-name parity is not required for success.
 
 ### Scope Boundaries
 
@@ -103,7 +108,7 @@ Compound Knowledge today is Claude Code–only: Claude marketplace packaging, Cl
 
 - Codex packaging and Codex install docs
 - Smarter starter that inspects `plans/` / `docs/knowledge/` and recommends the next step
-- Full CE-shaped multi-platform repo reshape as a prerequisite (only if planning proves minimal Cursor packaging cannot meet R1–R3)
+- Full CE-shaped multi-platform repo reshape
 - Redesign of the knowledge-work loop itself
 
 **Outside this ship**
@@ -114,8 +119,9 @@ Compound Knowledge today is Claude Code–only: Claude marketplace packaging, Cl
 ### Dependencies / Assumptions
 
 - Compound Engineering's Cursor packaging and multi-harness question pattern are the adjacent reference for install UX and prompt fallbacks (observed in the installed CE plugin, not copied blindly).
-- The repo currently ships Claude-only packaging (`.claude-plugin` only), colon-style skill names (`kw:brainstorm`), `AskUserQuestion` in all six skills, and `CLAUDE.md` as the documented project-context file (verified 2026-07-16).
+- The repo currently ships Claude-only packaging (`.claude-plugin` only), colon-style skill names (`kw:brainstorm`), `AskUserQuestion` in all six skills, Claude-qualified Task agent IDs in loop skills, and `CLAUDE.md` as the documented project-context file (verified 2026-07-16).
 - Assumption: Cursor marketplace publication/listing mechanics can follow CE's path closely enough that "installable like CE" is achievable without inventing a new distribution channel.
+- R1 is gated on verifying that Compound Knowledge can be listed and installed via the same Cursor marketplace / `/add-plugin` channel Compound Engineering uses; if that channel is unavailable for CK, stop and reopen Scope Boundaries before treating any non-marketplace path as meeting R1.
 - Assumption: hyphenating skill names is acceptable product change for Claude Code users in exchange for Cursor slash UX.
 
 ### Outstanding Questions
@@ -127,6 +133,8 @@ Compound Knowledge today is Claude Code–only: Claude marketplace packaging, Cl
 - Exact set of fallback project-context filenames beyond `AGENTS.md`.
 - How much of each skill's prompt text must change for multi-harness questions vs a shared preamble pattern.
 - Whether Claude Code docs keep showing colon names, dual-document both, or switch entirely to hyphen names.
+- Whether Cursor Task resolves Claude-style plugin agent IDs after `.cursor-plugin` packaging, or v1 must migrate fully to CE-style generic-subagent + prompt-file dispatch.
+- How Cursor resolves plugin slash commands (frontmatter `name:`, skill directory name, and/or `.cursor-plugin` manifest entries).
 
 ### Sources / Research
 
