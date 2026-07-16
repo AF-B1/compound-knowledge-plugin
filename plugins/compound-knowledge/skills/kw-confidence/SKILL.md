@@ -1,11 +1,23 @@
 ---
-name: kw:confidence
+name: kw-confidence
 description: Gut-check what you know and don't know before proceeding. Use at any point to assess confidence, surface gaps, and decide whether to proceed or dig deeper.
 ---
 
 # Confidence
 
 Pause and honestly say what you're confident about and what you're not — like a colleague would. Then decide whether to proceed or dig deeper.
+
+## Interaction method
+
+Ask load-bearing questions using the platform's blocking question tool when available: `AskUserQuestion` in Claude Code (call `ToolSearch` with `select:AskUserQuestion` first if its schema isn't loaded), `request_user_input` in Codex, `ask_question` in Antigravity CLI (`agy`), `ask_user` in Pi (requires the `pi-ask-user` extension). Fall back to a numbered list in chat only when no blocking tool exists or the call errors. Never silently skip.
+
+When falling back to chat, present numbered options for the **same load-bearing choices** the blocking tool would have offered. Prefer options drawn from what already surfaced — don't ask open-ended questions when you already have candidate answers.
+
+For fuller shared guidance, see `skills/_shared/interaction.md`.
+
+## Project context
+
+Load project context for conventions, data sources, and business context in this order: the project's `CLAUDE.md` when present; otherwise the project's `AGENTS.md` and/or active project instruction files that supply those same roles. If a fallback file exists but lacks those roles, note that project context is thin rather than treating file presence as sufficient. See `skills/_shared/interaction.md`.
 
 ## When to Use
 
@@ -15,7 +27,7 @@ Pause and honestly say what you're confident about and what you're not — like 
 
 * After research, to verify you have enough to proceed
 
-* As a gut-check during any `/kw:` workflow
+* As a gut-check during any `/kw-*` skill
 
 ## Process
 
@@ -23,8 +35,8 @@ Pause and honestly say what you're confident about and what you're not — like 
 
 Scan the conversation for the active task, plan, or workflow:
 
-* If mid-`/kw:work` — assess the current or next task
-* If mid-`/kw:plan` — assess the plan being structured
+* If mid-`/kw-work` — assess the current or next task
+* If mid-`/kw-plan` — assess the plan being structured
 * If a plan file exists — read it and assess the approach
 * If the user gave context — assess what they described
 
@@ -77,7 +89,7 @@ Don't force a full breakdown when there's nothing to break down. Two sentences i
 
 ### Step 4: Offer next steps
 
-Use AskUserQuestion:
+Using the Interaction method above, ask:
 
 **Question:** "What would you like to do?"
 
@@ -85,7 +97,7 @@ Use AskUserQuestion:
 
 1. **Proceed** — Continue with current approach
 2. **Increase confidence** — Show specific actions to resolve the gaps
-3. **Run `/kw:plan`** — Structure a plan if one doesn't exist yet
+3. **Run `/kw-plan`** — Structure a plan if one doesn't exist yet
 4. **Save assessment** — Write to the active plan file or `plans/confidence-{date}.md`
 
 **If the user selects "Increase confidence":**
@@ -106,7 +118,7 @@ Want me to start with #1?
 
 Each action must be specific enough to execute immediately. "Read `data/q4-results.csv` to confirm the $50K benchmark" not "gather more data." Note which actions Claude can do autonomously vs. which need user input.
 
-Use AskUserQuestion:
+Using the Interaction method above, ask:
 
 **Question:** "How would you like to proceed?"
 
@@ -126,7 +138,7 @@ Then return to Step 4 to offer next steps again.
 
 Explicitly re-anchor to the interrupted workflow:
 
-> "Resuming `/kw:work` at Task 3."
+> "Resuming `/kw-work` at Task 3."
 
 Then continue where you left off. The confidence check is a non-destructive interrupt.
 
@@ -144,13 +156,13 @@ Then continue where you left off. The confidence check is a non-destructive inte
 
 * **Keep it proportional.** High confidence = 2 sentences. Mixed confidence = a few short paragraphs. Never a wall of text.
 
-* **This is not `/kw:review`.** Confidence assesses what *you* know and don't know — your epistemic state. Review assesses whether a *finished artifact* is good enough. They're complementary, not alternatives.
+* **This is not `/kw-review`.** Confidence assesses what *you* know and don't know — your epistemic state. Review assesses whether a *finished artifact* is good enough. They're complementary, not alternatives.
 
 ## Pipeline Mode
 
 When invoked with `disable-model-invocation` context (e.g., from an orchestrator or automation):
 
-- Skip all AskUserQuestion prompts
+- Skip all interactive question prompts
 - Use sensible defaults for all choices
 - Write output files without waiting for confirmation
 - Proceed to the next suggested skill automatically

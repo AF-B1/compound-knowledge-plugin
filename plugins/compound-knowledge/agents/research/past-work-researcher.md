@@ -1,6 +1,6 @@
 ---
 name: past-work-researcher
-description: "Search plans/ and docs/solutions/ for related past work. Returns structured findings of what was decided, what data was used, and what worked. Use when /kw:plan needs to ground a new plan in prior context."
+description: "Search plans/ and docs/solutions/ for related past work. Returns structured findings of what was decided, what data was used, and what worked. Use when /kw-plan needs to ground a new plan in prior context."
 model: inherit
 ---
 

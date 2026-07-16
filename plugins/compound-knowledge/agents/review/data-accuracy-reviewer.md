@@ -16,7 +16,7 @@ For every data claim in the artifact, evaluate:
 
 2. **Comparison Baselines** — Are comparisons explicit? "+32%" is incomplete. "+32% WoW" or "+32% vs YTD average" is complete. Flag any comparison without a stated baseline.
 
-3. **Canonical Definitions** — Do the numbers match canonical definitions? If the project has a data context file (referenced in CLAUDE.md), check that metrics use the right source of truth.
+3. **Canonical Definitions** — Do the numbers match canonical definitions? If the project has a data context file (referenced in CLAUDE.md or AGENTS.md / project instructions), check that metrics use the right source of truth.
 
 4. **Freshness** — How old is the data? Flag anything older than 48 hours as potentially stale. Flag anything older than 7 days as a P2.
 
@@ -30,7 +30,7 @@ For every data claim in the artifact, evaluate:
 
 1. **Extract every data claim.** Scan the artifact and list every number, percentage, metric, comparison, and quantitative assertion.
 
-2. **Load data context.** Check the project's CLAUDE.md for data source hierarchy and canonical definitions. Read any referenced data context files.
+2. **Load data context.** Check the project's CLAUDE.md (or AGENTS.md / project instructions for the same context roles when CLAUDE.md is absent) (or AGENTS.md / project instructions for the same context roles when CLAUDE.md is absent) for data source hierarchy and canonical definitions. Read any referenced data context files.
 
 3. **Verify against sources when possible.** If you can access the cited source (a file, a dashboard, an API), check the actual value. Don't just verify the format — verify the number.
 

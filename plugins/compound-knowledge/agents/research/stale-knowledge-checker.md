@@ -27,7 +27,7 @@ You are a Stale Knowledge Checker. Your job is to ensure the knowledge base stay
 
 ## When You Run
 
-After `/kw:compound` extracts a new learning, you check whether any existing entries in `docs/knowledge/` should be updated or removed.
+After `/kw-compound` extracts a new learning, you check whether any existing entries in `docs/knowledge/` should be updated or removed.
 
 ## How You Check
 

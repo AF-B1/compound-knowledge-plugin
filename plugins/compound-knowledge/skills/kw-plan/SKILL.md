@@ -1,5 +1,5 @@
 ---
-name: kw:plan
+name: kw-plan
 description: Research past work and structure a knowledge work plan. Use when starting strategy docs, campaign plans, content briefs, research synthesis, or operational playbooks.
 argument-hint: "[what to plan]"
 ---
@@ -9,6 +9,18 @@ argument-hint: "[what to plan]"
 # Plan
 
 Research what you already know, then structure a plan grounded in data and past learnings. Lead with the answer.
+
+## Interaction method
+
+Ask load-bearing questions using the platform's blocking question tool when available: `AskUserQuestion` in Claude Code (call `ToolSearch` with `select:AskUserQuestion` first if its schema isn't loaded), `request_user_input` in Codex, `ask_question` in Antigravity CLI (`agy`), `ask_user` in Pi (requires the `pi-ask-user` extension). Fall back to a numbered list in chat only when no blocking tool exists or the call errors. Never silently skip.
+
+When falling back to chat, present numbered options for the **same load-bearing choices** the blocking tool would have offered. Prefer options drawn from what already surfaced — don't ask open-ended questions when you already have candidate answers.
+
+For fuller shared guidance, see `skills/_shared/interaction.md`.
+
+## Project context
+
+Load project context for conventions, data sources, and business context in this order: the project's `CLAUDE.md` when present; otherwise the project's `AGENTS.md` and/or active project instruction files that supply those same roles. If a fallback file exists but lacks those roles, note that project context is thin rather than treating file presence as sufficient. See `skills/_shared/interaction.md`.
 
 ## When to Use
 
@@ -52,12 +64,10 @@ Launch research agents in parallel. Each returns structured findings — they do
 
 <parallel_tasks>
 
-**2a. Past work** — Launch Task agent: `compound-knowledge:research:past-work-researcher`
-- Pass: the plan request description + work type from Step 1
+**2a. Past work** — Resolve the plugin-bundled persona at `agents/research/past-work-researcher.md` via `SKILL_DIR/../..` (see `skills/_shared/interaction.md` § Plugin-bundled paths). Dispatch a generic subagent seeded with that file's full contents plus the plan request description and work type from Step 1.
 - Returns: related plans, prior decisions, origin brainstorm documents
 
-**2b. Knowledge base** — Launch Task agent: `compound-knowledge:research:knowledge-base-researcher`
-- Pass: the plan request description + keywords
+**2b. Knowledge base** — Resolve the plugin-bundled persona at `agents/research/knowledge-base-researcher.md` via `SKILL_DIR/../..`. Dispatch a generic subagent seeded with that file's full contents plus the plan request description and keywords.
 - Returns: saved learnings from docs/knowledge/ (insights, corrections, playbooks, patterns)
 
 **2c. External research** (inline, not an agent) — If the topic would benefit from outside context:
@@ -66,7 +76,7 @@ Launch research agents in parallel. Each returns structured findings — they do
 
 </parallel_tasks>
 
-**2d. Live data** — Pull current metrics if the plan involves data. Follow whatever data hierarchy exists in the project's CLAUDE.md. If none exists, ask the user where to find relevant data.
+**2d. Live data** — Pull current metrics if the plan involves data. Follow whatever data hierarchy exists in the project's CLAUDE.md (or AGENTS.md / project instructions for the same context roles when CLAUDE.md is absent). If none exists, ask the user where to find relevant data.
 
 **2e. Origin document check** — Search for `plans/brainstorm-*.md` files matching this topic. If found, this brainstorm is the origin document — reference it throughout the plan as `(see origin: plans/brainstorm-{name}.md)` and cross-check that the plan addresses tensions and load-bearing questions from the brainstorm.
 
@@ -296,14 +306,14 @@ Use the template that matches the work type from Step 1. Each type has a differe
 
 ### Step 6: Offer next steps
 
-Use AskUserQuestion:
+Using the Interaction method above, ask:
 
 **Question:** "Plan written to `plans/{filename}`. What next?"
 
 **Options:**
 
-1. **Run `/kw:review`** — Check strategic alignment and data accuracy
-2. **Start `/kw:work`** — Begin executing this plan
+1. **Run `/kw-review`** — Check strategic alignment and data accuracy
+2. **Start `/kw-work`** — Begin executing this plan
 3. **Push to Proof** — Share the plan for collaborative review
 4. **Refine** — Adjust specific sections
 5. **Open in editor** — View the full plan
@@ -324,7 +334,7 @@ Use AskUserQuestion:
 
 When invoked with `disable-model-invocation` context (e.g., from an orchestrator or automation):
 
-- Skip all AskUserQuestion prompts
+- Skip all interactive question prompts
 - Use sensible defaults for all choices
 - Write output files without waiting for confirmation
 - Proceed to the next suggested skill automatically

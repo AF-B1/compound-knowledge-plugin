@@ -1,11 +1,23 @@
 ---
-name: kw:compound
+name: kw-compound
 description: Extract and save learnings from a completed knowledge work session. Saves to docs/knowledge/ so future plans automatically find them.
 ---
 
 # Compound
 
 Close the loop. Extract what you learned and save it where future work will find it.
+
+## Interaction method
+
+Ask load-bearing questions using the platform's blocking question tool when available: `AskUserQuestion` in Claude Code (call `ToolSearch` with `select:AskUserQuestion` first if its schema isn't loaded), `request_user_input` in Codex, `ask_question` in Antigravity CLI (`agy`), `ask_user` in Pi (requires the `pi-ask-user` extension). Fall back to a numbered list in chat only when no blocking tool exists or the call errors. Never silently skip.
+
+When falling back to chat, present numbered options for the **same load-bearing choices** the blocking tool would have offered. Prefer options drawn from what already surfaced — don't ask open-ended questions when you already have candidate answers.
+
+For fuller shared guidance, see `skills/_shared/interaction.md`.
+
+## Project context
+
+Load project context for conventions, data sources, and business context in this order: the project's `CLAUDE.md` when present; otherwise the project's `AGENTS.md` and/or active project instruction files that supply those same roles. If a fallback file exists but lacks those roles, note that project context is thin rather than treating file presence as sufficient. See `skills/_shared/interaction.md`.
 
 ## When to Use
 
@@ -81,8 +93,7 @@ If a similar learning already exists:
 
 After identifying what to save, launch the stale knowledge checker:
 
-Launch Task agent: `compound-knowledge:research:stale-knowledge-checker`
-- Pass: the new learning(s) being saved
+Resolve the plugin-bundled persona at `agents/research/stale-knowledge-checker.md` via `SKILL_DIR/../..` (see `skills/_shared/interaction.md` § Plugin-bundled paths). Dispatch a generic subagent seeded with that file's full contents plus the new learning(s) being saved.
 - Returns: existing entries that may be contradicted or superseded
 
 If stale entries are found, present them to the user:
@@ -137,16 +148,16 @@ source: [brief description of what triggered this]
 **Saved:**
 - docs/knowledge/{filename}.md
 
-**This learning will be surfaced by /kw:plan** when future work touches:
+**This learning will be surfaced by /kw-plan** when future work touches:
 - [list the tags that would trigger retrieval]
 ```
 
-Use AskUserQuestion:
+Using the Interaction method above, ask:
 
 **Question:** "Learnings saved. What next?"
 
 **Options:**
-1. **Run `/kw:plan`** — Start a new planning cycle (the learnings will be found)
+1. **Run `/kw-plan`** — Start a new planning cycle (the learnings will be found)
 2. **Push to Proof** — Share the learnings for team review
 3. **Done** — Session complete
 
@@ -162,13 +173,13 @@ Use AskUserQuestion:
 
 * **Confidence matters.** Mark `low` if based on one data point. Mark `high` if verified across multiple sessions or with data.
 
-* **Tags are for retrieval.** Choose tags that `/kw:plan`'s grep search would match on. Think: "What future question would this answer?"
+* **Tags are for retrieval.** Choose tags that `/kw-plan`'s grep search would match on. Think: "What future question would this answer?"
 
 ## Pipeline Mode
 
 When invoked with `disable-model-invocation` context (e.g., from an orchestrator or automation):
 
-- Skip all AskUserQuestion prompts
+- Skip all interactive question prompts
 - Use sensible defaults for all choices
 - Write output files without waiting for confirmation
 - Proceed to the next suggested skill automatically

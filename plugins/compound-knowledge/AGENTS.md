@@ -6,14 +6,18 @@
 compound-knowledge/
 ├── AGENTS.md                        # Dev conventions (this file)
 ├── CLAUDE.md                        # Shim → @AGENTS.md
-├── skills/                          # 6 workflow skills
+├── .claude-plugin/plugin.json       # Claude Code manifest
+├── .cursor-plugin/plugin.json       # Cursor manifest
+├── skills/                          # Workflow skills
+│   ├── _shared/interaction.md       # Shared harness + context guidance
+│   ├── kw-start/SKILL.md
 │   ├── kw-brainstorm/SKILL.md
 │   ├── kw-plan/SKILL.md
 │   ├── kw-confidence/SKILL.md
 │   ├── kw-review/SKILL.md
 │   ├── kw-work/SKILL.md
 │   └── kw-compound/SKILL.md
-├── agents/                          # 5 task agents
+├── agents/                          # Task persona prompts
 │   ├── review/
 │   │   ├── strategic-alignment-reviewer.md
 │   │   └── data-accuracy-reviewer.md
@@ -34,28 +38,32 @@ compound-knowledge/
 
 * Each skill has YAML frontmatter with `name:`, `description:`, and optionally `argument-hint:`
 
-* Skills use `kw:` prefix (e.g., `/kw:brainstorm`)
+* Skills use hyphenated `kw-` names (e.g., `/kw-brainstorm`) for Cursor and Claude Code
 
 * Skills that accept arguments include an XML capture tag after frontmatter (e.g., `<brain_dump> #$ARGUMENTS </brain_dump>`)
 
-* Review agents live in `agents/review/`
+* Interactive questions use the multi-harness pattern in `skills/_shared/interaction.md` (blocking tool when available; numbered chat options otherwise)
 
-* Research agents live in `agents/research/`
+* Review/research personas live under `agents/` and are dispatched as generic subagents seeded from those prompt files (resolve via `SKILL_DIR/../..`, not the user's project cwd — see `skills/_shared/interaction.md`)
+
+* Project context loads from the user's `CLAUDE.md`, or when absent from `AGENTS.md` / project instructions for the same roles (conventions, data sources, business context)
 
 ## Versioning
 
 Every change must update:
 
 1. `.claude-plugin/plugin.json` version
-2. `CHANGELOG.md`
-3. `README.md` component counts (if changed)
+2. `.cursor-plugin/plugin.json` version (keep in lockstep)
+3. Root `.cursor-plugin/marketplace.json` metadata version when bumped
+4. `CHANGELOG.md`
+5. `README.md` component counts (if changed)
 
 ## Design Principles
 
-* **Generic over specific.** No company-specific references in workflow skills. Project context comes from the user's CLAUDE.md.
+* **Generic over specific.** No company-specific references in workflow skills. Project context comes from the user's project instruction files.
 
 * **Opinionated but adaptable.** The workflows have strong defaults (Pyramid Principle, P1/P2/P3 severity) but adapt to whatever project they're installed in.
 
 * **Local first.** `docs/knowledge/` is the primary knowledge store. External integrations (Notion, etc.) are optional and project-specific.
 
-* **Progressive disclosure.** Start with the 6 workflows. Add skills and agents as patterns emerge.
+* **Progressive disclosure.** Start with the core workflows. Add skills and agents as patterns emerge.
