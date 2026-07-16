@@ -307,7 +307,7 @@ Compound Knowledge today is Claude Code–only: Claude marketplace packaging, Cl
 | Check | Command / action | Applies to |
 |-------|------------------|------------|
 | No colon skill names | `rg '^name: kw:' plugins/compound-knowledge/skills` → empty | U2 |
-| No typed Task agent IDs | `rg 'compound-knowledge:(review\|research):' plugins/compound-knowledge/skills` → empty | U6 |
+| No typed Task agent IDs | `rg -e 'compound-knowledge:review:' -e 'compound-knowledge:research:' plugins/compound-knowledge/skills` → empty | U6 |
 | Manifests exist | `test -f .cursor-plugin/marketplace.json && test -f plugins/compound-knowledge/.cursor-plugin/plugin.json` | U1 |
 | Version lockstep | Claude and Cursor plugin.json `version` fields equal | U7 |
 | JSON validity | `jq .` on both Cursor manifests | U1 |
