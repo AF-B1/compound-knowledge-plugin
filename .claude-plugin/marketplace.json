@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Workflows for knowledge work that compounds over time",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "compound-knowledge",
       "description": "Knowledge compounds. Brainstorm, plan, review, execute, and save what you learn — so the next cycle starts smarter.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Austin Tedesco",
         "url": "https://every.to",

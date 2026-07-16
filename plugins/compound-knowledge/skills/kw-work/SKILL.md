@@ -1,5 +1,5 @@
 ---
-name: kw:work
+name: kw-work
 description: Execute a knowledge work plan. Break it into tasks, do the work, and track what happened. Use after planning to actually produce the deliverables.
 argument-hint: "[plan file to execute]"
 ---
@@ -10,9 +10,21 @@ argument-hint: "[plan file to execute]"
 
 You have a plan. Now execute it. Break it into tasks, do them, track what happened.
 
+## Interaction method
+
+Ask load-bearing questions using the platform's blocking question tool when available: `AskUserQuestion` in Claude Code (call `ToolSearch` with `select:AskUserQuestion` first if its schema isn't loaded), `request_user_input` in Codex, `ask_question` in Antigravity CLI (`agy`), `ask_user` in Pi (requires the `pi-ask-user` extension). Fall back to a numbered list in chat only when no blocking tool exists or the call errors. Never silently skip.
+
+When falling back to chat, present numbered options for the **same load-bearing choices** the blocking tool would have offered. Prefer options drawn from what already surfaced — don't ask open-ended questions when you already have candidate answers.
+
+For fuller shared guidance, see `skills/_shared/interaction.md`.
+
+## Project context
+
+Load project context for conventions, data sources, and business context in this order: the project's `CLAUDE.md` when present; otherwise the project's `AGENTS.md` and/or active project instruction files that supply those same roles. If a fallback file exists but lacks those roles, note that project context is thin rather than treating file presence as sufficient. See `skills/_shared/interaction.md`.
+
 ## When to Use
 
-* After `/kw:plan` or `/kw:review` — the plan is ready, time to execute
+* After `/kw-plan` or `/kw-review` — the plan is ready, time to execute
 
 * "Start working on this", "Execute the plan", "Let's do this"
 
@@ -110,7 +122,7 @@ Present the execution plan to the user:
 
 * **Use what's available.** If there are MCP tools, APIs, or skills that can help, use them. Don't recreate what exists.
 
-* **Follow project conventions.** Check CLAUDE.md for style guides, data sources, tool preferences.
+* **Follow project conventions.** Check CLAUDE.md (or AGENTS.md / project instructions) for style guides, data sources, tool preferences.
 
 * **Show, don't describe.** Produce the actual deliverable, not a description of what it would look like.
 
@@ -148,7 +160,7 @@ As you work, maintain a running log. After each batch completes, **append the lo
 ```
 
 <critical_requirement>
-Write the execution log to the plan file after each batch. Do not keep it only in conversation. This log feeds /kw:compound with concrete material to extract learnings from.
+Write the execution log to the plan file after each batch. Do not keep it only in conversation. This log feeds /kw-compound with concrete material to extract learnings from.
 </critical_requirement>
 
 ### Step 7: Wrap up
@@ -173,27 +185,27 @@ When all tasks are complete (or blocked), summarize:
 
 ### Step 8: Offer next steps
 
-Use AskUserQuestion:
+Using the Interaction method above, ask:
 
 **Question:** "Execution complete. \[N] deliverables produced. What next?"
 
 **Options:**
 
-1. **Run `/kw:review`** — Quality check the outputs
-2. **Run `/kw:compound`** — Save learnings from this session
+1. **Run `/kw-review`** — Quality check the outputs
+2. **Run `/kw-compound`** — Save learnings from this session
 3. **Push to Proof** — Share execution summary for review
 4. **Continue working** — Pick up blocked tasks or add new ones
 5. **Ship it** — Done, move on
 
 ## Important Rules
 
-* **Produce, don't plan.** This is execution mode. If you find yourself writing another plan, you're in the wrong workflow. Use `/kw:plan` for that.
+* **Produce, don't plan.** This is execution mode. If you find yourself writing another plan, you're in the wrong workflow. Use `/kw-plan` for that.
 
 * **Show your work.** After each task, show the actual output. Don't say "I would create a doc that..." — create the doc.
 
 * **Respect scope.** The plan defines what to do. If something isn't in the plan, ask before adding it. Scope creep is the enemy of finishing.
 
-* **Track everything.** The work log is how you know what happened. It also feeds `/kw:compound` with concrete results to learn from.
+* **Track everything.** The work log is how you know what happened. It also feeds `/kw-compound` with concrete results to learn from.
 
 * **Ask for feedback between batches.** Knowledge work is subjective. Check in after each batch rather than producing everything and hoping it's right. Independent tasks within a batch don't need individual sign-off.
 
@@ -201,7 +213,7 @@ Use AskUserQuestion:
 
 When invoked with `disable-model-invocation` context (e.g., from an orchestrator or automation):
 
-- Skip all AskUserQuestion prompts
+- Skip all interactive question prompts
 - Use sensible defaults for all choices
 - Write output files without waiting for confirmation
 - Proceed to the next suggested skill automatically

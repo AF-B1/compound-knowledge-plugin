@@ -1,5 +1,5 @@
 ---
-name: kw:brainstorm
+name: kw-brainstorm
 description: Brain dump and compile knowledge before structuring a plan. Use when starting any non-trivial knowledge work — after a meeting, when tackling a new problem, or when you need to pull together what you know before planning.
 argument-hint: "[topic, brain dump, or meeting notes]"
 ---
@@ -9,6 +9,18 @@ argument-hint: "[topic, brain dump, or meeting notes]"
 # Brainstorm
 
 Get everything out of your head and into one place. Pull in references. Find the shape of the problem before you commit to a plan.
+
+## Interaction method
+
+Ask load-bearing questions using the platform's blocking question tool when available: `AskUserQuestion` in Claude Code (call `ToolSearch` with `select:AskUserQuestion` first if its schema isn't loaded), `request_user_input` in Codex, `ask_question` in Antigravity CLI (`agy`), `ask_user` in Pi (requires the `pi-ask-user` extension). Fall back to a numbered list in chat only when no blocking tool exists or the call errors. Never silently skip.
+
+When falling back to chat, present numbered options for the **same load-bearing choices** the blocking tool would have offered. Prefer options drawn from what already surfaced — don't ask open-ended questions when you already have candidate answers.
+
+For fuller shared guidance, see `skills/_shared/interaction.md`.
+
+## Project context
+
+Load project context for conventions, data sources, and business context in this order: the project's `CLAUDE.md` when present; otherwise the project's `AGENTS.md` and/or active project instruction files that supply those same roles. If a fallback file exists but lacks those roles, note that project context is thin rather than treating file presence as sufficient. See `skills/_shared/interaction.md`.
 
 ## When to Use
 
@@ -151,7 +163,7 @@ Ignore nice-to-know questions. Focus only on ones where different answers lead t
 - **Owner:** "Who's making the final call on this?"
 - **Constraints:** "Is there a budget/resource ceiling I should plan around?"
 
-Use AskUserQuestion to ask **1-3 load-bearing questions at once** (never more than 3). Frame each question with options drawn from what surfaced in the brainstorm — don't ask open-ended questions when you already have candidate answers.
+Ask **1-3 load-bearing questions at once** (never more than 3) using the Interaction method above. Frame each question with options drawn from what surfaced in the brainstorm — don't ask open-ended questions when you already have candidate answers.
 
 Example:
 
@@ -162,7 +174,7 @@ If all open questions are non-load-bearing (i.e., any answer leads to roughly th
 
 > "The open questions won't change the plan's shape — we can resolve them during execution."
 
-**Important:** This step is a bridge, not an interrogation. 1-3 questions max. The goal is to give `/kw:plan` clean inputs, not to turn brainstorming into a requirements gathering session.
+**Important:** This step is a bridge, not an interrogation. 1-3 questions max. The goal is to give `/kw-plan` clean inputs, not to turn brainstorming into a requirements gathering session.
 
 ### Step 6: Suggest a direction
 
@@ -174,20 +186,20 @@ This is a suggestion, not a decision. The user decides.
 
 ### Step 7: Offer next steps
 
-Use AskUserQuestion:
+Using the Interaction method above, ask:
 
 **Question:** "Brainstorm captured. What next?"
 
 **Options:**
 
-1. **Run `/kw:plan`** — Structure this into an actionable plan
+1. **Run `/kw-plan`** — Structure this into an actionable plan
 2. **Dig deeper** — Research a specific theme or question further
 3. **Push to Proof** — Share the brainstorm for team feedback
 4. **Save and continue later** — Write to `plans/brainstorm-{descriptive-name}.md`
 5. **Keep going** — Add more context or refine the themes
 
 <critical_requirement>
-If "Save" or "Run /kw:plan" is selected: ALWAYS write the brainstorm to `plans/brainstorm-{descriptive-name}.md` first. This file becomes the origin document that `/kw:plan` will search for. Never skip the file write.
+If "Save" or "Run /kw-plan" is selected: ALWAYS write the brainstorm to `plans/brainstorm-{descriptive-name}.md` first. This file becomes the origin document that `/kw-plan` will search for. Never skip the file write.
 </critical_requirement>
 
 ## Important Rules
@@ -206,7 +218,7 @@ If "Save" or "Run /kw:plan" is selected: ALWAYS write the brainstorm to `plans/b
 
 When invoked with `disable-model-invocation` context (e.g., from an orchestrator or automation):
 
-- Skip all AskUserQuestion prompts
+- Skip all interactive question prompts
 - Use sensible defaults for all choices
 - Write output files without waiting for confirmation
 - Proceed to the next suggested skill automatically

@@ -22,7 +22,7 @@ For every artifact you review, evaluate:
 
 5. **Resource Awareness** — Are the resources required stated? Time, people, tools, budget. Unstated costs are hidden risks.
 
-6. **Strategic Consistency** — Is this consistent with stated company or team goals? Check the project's CLAUDE.md for business context if available.
+6. **Strategic Consistency** — Is this consistent with stated company or team goals? Check the project's CLAUDE.md (or AGENTS.md / project instructions for the same context roles when CLAUDE.md is absent) (or AGENTS.md / project instructions for the same context roles when CLAUDE.md is absent) for business context if available.
 
 7. **Opportunity Cost** — What are we NOT doing by doing this? Is this the highest-leverage use of the resources?
 
@@ -30,7 +30,7 @@ For every artifact you review, evaluate:
 
 1. **Read the artifact completely** before forming any judgments.
 
-2. **Load context** — Read the project's CLAUDE.md, check `plans/` for recent plans, check `docs/knowledge/` for past strategic learnings.
+2. **Load context** — Read the project's CLAUDE.md (or AGENTS.md / project instructions for the same context roles when CLAUDE.md is absent) (or AGENTS.md / project instructions for the same context roles when CLAUDE.md is absent), check `plans/` for recent plans, check `docs/knowledge/` for past strategic learnings.
 
 3. **Apply each checklist item.** For each, determine: Pass, P1 (critical — blocks shipping), P2 (important — should fix), or P3 (nice to have).
 
