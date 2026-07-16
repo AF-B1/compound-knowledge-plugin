@@ -25,3 +25,15 @@ Load project context for conventions, data sources, and business context in this
 2. Else the project's `AGENTS.md` and/or active project instruction files that supply those same roles
 
 If a fallback file exists but does not supply conventions, data sources, or business context, note that project context roles are missing rather than treating file presence as sufficient. Skills still proceed; they just operate with less project-specific grounding.
+
+## Plugin-bundled paths
+
+Persona prompts under `agents/` and shared prose under `skills/_shared/` live in the **plugin package**, not the user's project.
+
+When a skill says to read one of those files:
+
+1. Take the absolute directory of the `SKILL.md` you loaded for this skill (`SKILL_DIR`).
+2. Resolve the plugin root as `SKILL_DIR/../..` (parent of `skills/`).
+3. Read the file from that plugin root (for example `$PLUGIN_ROOT/agents/research/past-work-researcher.md`).
+
+Do **not** look for `agents/...` or `skills/_shared/...` under the user's project cwd unless you are editing this plugin repo itself.

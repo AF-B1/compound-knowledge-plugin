@@ -64,10 +64,10 @@ Launch research agents in parallel. Each returns structured findings — they do
 
 <parallel_tasks>
 
-**2a. Past work** — Dispatch a generic subagent seeded with the full contents of `agents/research/past-work-researcher.md` plus the plan request description and work type from Step 1.
+**2a. Past work** — Resolve the plugin-bundled persona at `agents/research/past-work-researcher.md` via `SKILL_DIR/../..` (see `skills/_shared/interaction.md` § Plugin-bundled paths). Dispatch a generic subagent seeded with that file's full contents plus the plan request description and work type from Step 1.
 - Returns: related plans, prior decisions, origin brainstorm documents
 
-**2b. Knowledge base** — Dispatch a generic subagent seeded with the full contents of `agents/research/knowledge-base-researcher.md` plus the plan request description and keywords.
+**2b. Knowledge base** — Resolve the plugin-bundled persona at `agents/research/knowledge-base-researcher.md` via `SKILL_DIR/../..`. Dispatch a generic subagent seeded with that file's full contents plus the plan request description and keywords.
 - Returns: saved learnings from docs/knowledge/ (insights, corrections, playbooks, patterns)
 
 **2c. External research** (inline, not an agent) — If the topic would benefit from outside context:
@@ -76,7 +76,7 @@ Launch research agents in parallel. Each returns structured findings — they do
 
 </parallel_tasks>
 
-**2d. Live data** — Pull current metrics if the plan involves data. Follow whatever data hierarchy exists in the project's CLAUDE.md (or AGENTS.md / project instructions for the same roles) (or AGENTS.md / project instructions for the same context roles when CLAUDE.md is absent). If none exists, ask the user where to find relevant data.
+**2d. Live data** — Pull current metrics if the plan involves data. Follow whatever data hierarchy exists in the project's CLAUDE.md (or AGENTS.md / project instructions for the same context roles when CLAUDE.md is absent). If none exists, ask the user where to find relevant data.
 
 **2e. Origin document check** — Search for `plans/brainstorm-*.md` files matching this topic. If found, this brainstorm is the origin document — reference it throughout the plan as `(see origin: plans/brainstorm-{name}.md)` and cross-check that the plan addresses tensions and load-bearing questions from the brainstorm.
 

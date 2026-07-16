@@ -27,7 +27,7 @@ Load project context for conventions, data sources, and business context in this
 
 * After research, to verify you have enough to proceed
 
-* As a gut-check during any `/kw-` workflow
+* As a gut-check during any `/kw-*` skill
 
 ## Process
 

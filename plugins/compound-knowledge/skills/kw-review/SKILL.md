@@ -57,10 +57,10 @@ Read the file or accept pasted content. If the content references data (metrics,
 
 <parallel_tasks>
 
-1. **Strategic Alignment Reviewer** — Dispatch a generic subagent seeded with the full contents of `agents/review/strategic-alignment-reviewer.md` plus the full content under review and any business context from the project's CLAUDE.md (or AGENTS.md / project instructions for the same context roles when CLAUDE.md is absent).
+1. **Strategic Alignment Reviewer** — Resolve the plugin-bundled persona at `agents/review/strategic-alignment-reviewer.md` via `SKILL_DIR/../..` (see `skills/_shared/interaction.md` § Plugin-bundled paths). Dispatch a generic subagent seeded with that file's full contents plus the full content under review and any business context from the project's CLAUDE.md (or AGENTS.md / project instructions for the same context roles when CLAUDE.md is absent).
    - It checks: goal clarity, falsifiable hypothesis, success metrics, scope proportionality, resource awareness, strategic consistency
 
-2. **Data Accuracy Reviewer** — Dispatch a generic subagent seeded with the full contents of `agents/review/data-accuracy-reviewer.md` plus the full content under review and any data context files referenced in the project's CLAUDE.md (or AGENTS.md / project instructions for the same context roles when CLAUDE.md is absent).
+2. **Data Accuracy Reviewer** — Resolve the plugin-bundled persona at `agents/review/data-accuracy-reviewer.md` via `SKILL_DIR/../..`. Dispatch a generic subagent seeded with that file's full contents plus the full content under review and any data context files referenced in the project's CLAUDE.md (or AGENTS.md / project instructions for the same context roles when CLAUDE.md is absent).
    - It checks: source citations, comparison baselines, canonical definitions, freshness, caveats, hardcoded numbers
 
 </parallel_tasks>

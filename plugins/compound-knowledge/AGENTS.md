@@ -44,7 +44,7 @@ compound-knowledge/
 
 * Interactive questions use the multi-harness pattern in `skills/_shared/interaction.md` (blocking tool when available; numbered chat options otherwise)
 
-* Review/research personas live under `agents/` and are dispatched as generic subagents seeded from those prompt files
+* Review/research personas live under `agents/` and are dispatched as generic subagents seeded from those prompt files (resolve via `SKILL_DIR/../..`, not the user's project cwd — see `skills/_shared/interaction.md`)
 
 * Project context loads from the user's `CLAUDE.md`, or when absent from `AGENTS.md` / project instructions for the same roles (conventions, data sources, business context)
 

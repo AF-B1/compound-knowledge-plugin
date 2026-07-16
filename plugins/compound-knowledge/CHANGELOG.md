@@ -17,7 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 * Skill frontmatter names use hyphens (`kw-brainstorm` instead of `kw:brainstorm`) for Cursor-friendly slash commands
 * Interactive prompts fall back to numbered chat options when Claude-only question tools are unavailable
 * Project context loads from `AGENTS.md` / project instructions when `CLAUDE.md` is absent
-* Plan/review/compound dispatch generic subagents seeded from `agents/` prompt files instead of Claude-qualified Task agent IDs
+* Plan/review/compound dispatch generic subagents seeded from `agents/` prompt files instead of Claude-qualified Task agent IDs (persona paths resolve from the plugin root via `SKILL_DIR`, not the user project cwd)
 * Install docs list Cursor first; Claude Code install remains with hyphen-name note
 * Privacy/security wording is harness-agnostic
 

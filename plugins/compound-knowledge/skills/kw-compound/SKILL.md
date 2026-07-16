@@ -93,7 +93,7 @@ If a similar learning already exists:
 
 After identifying what to save, launch the stale knowledge checker:
 
-Dispatch a generic subagent seeded with the full contents of `agents/research/stale-knowledge-checker.md` plus the new learning(s) being saved.
+Resolve the plugin-bundled persona at `agents/research/stale-knowledge-checker.md` via `SKILL_DIR/../..` (see `skills/_shared/interaction.md` § Plugin-bundled paths). Dispatch a generic subagent seeded with that file's full contents plus the new learning(s) being saved.
 - Returns: existing entries that may be contradicted or superseded
 
 If stale entries are found, present them to the user:
